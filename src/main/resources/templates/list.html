@@ -2,21 +2,24 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Todo List</title>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 </head>
-<body>
+<body class="container mt-4">
+
+<div th:if="${message}" class="alert alert-success font-weight-bold" th:text="${message}"></div>
+<div th:if="${errorMessage}" class="alert alert-danger font-weight-bold" th:text="${errorMessage}"></div>
+
 <div class="card mb-4">
     <div class="card-header bg-primary text-white">
-        Add New Todo
+        Add / Edit Todo
     </div>
     <div class="card-body">
         <form th:action="@{/save}" th:object="${todo}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
             <div class="mb-3">
                 <label class="form-label">Title</label>
                 <input type="text" class="form-control" th:field="*{title}">
@@ -31,34 +34,35 @@
 
             <div class="mb-3">
                 <label class="form-label">Status</label>
-                <select class="form-select" th:field="*{status}">
+                <select class="form-select form-control" th:field="*{status}">
                     <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
                 </select>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Priority</label>
-                <select class="form-select" th:field="*{priority}">
+                <select class="form-select form-control" th:field="*{priority}">
                     <option th:each="priority : ${priorities}" th:value="${priority}" th:text="${priority}"></option>
                 </select>
             </div>
 
             <button type="submit" class="btn btn-success">
-                Add Todo
+                Save Todo
             </button>
+            <a th:href="@{/}" class="btn btn-secondary ml-2">Cancel</a>
         </form>
     </div>
 </div>
 
-<table class="table table-hover summary-table table-responsive">
-    <thead class="thead-inverse">
+<table class="table table-hover summary-table table-responsive-md table-bordered">
+    <thead class="thead-dark">
     <tr>
         <th>ID</th>
         <th>Title</th>
         <th>Due Date</th>
         <th>Status</th>
         <th>Priority</th>
-    </tr>
+        <th>Action</th> </tr>
     </thead>
     <tbody>
     <tr th:each="task : ${todos}">
@@ -67,20 +71,18 @@
         <td th:text="${#temporals.format(task.dueDate, 'dd/MM/yyyy')}"></td>
         <td th:text="${task.status}"></td>
         <td th:text="${task.priority}"></td>
+
+        <td>
+            <a th:href="@{/edit/{id}(id=${task.id})}" class="btn btn-sm btn-warning">Edit</a>
+            <a th:href="@{/delete/{id}(id=${task.id})}" class="btn btn-sm btn-danger"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa công việc này không?');">Delete</a>
+        </td>
     </tr>
     </tbody>
 </table>
 
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-        crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-        crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-        crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 </body>
 </html>

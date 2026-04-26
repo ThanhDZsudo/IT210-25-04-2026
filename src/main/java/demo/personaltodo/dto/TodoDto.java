@@ -8,8 +8,11 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.LocalDate;
+
 @Data
 public class TodoDto {
+    private Long id;
+
     @NotBlank(message = "Tên công việc không được để trống")
     private String title;
 
@@ -20,6 +23,6 @@ public class TodoDto {
     @NotNull(message = "Trạng thái không được để trống")
     private Status status;
 
-    @NotNull(message = "Trạng thái không được để trống")
+    @NotNull(message = "Mức độ ưu tiên không được để trống")
     private Priority priority;
 }

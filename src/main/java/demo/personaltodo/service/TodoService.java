@@ -8,4 +8,6 @@ import java.util.List;
 public interface TodoService {
     List<Todo> findAll();
     Todo save(TodoDto todo);
+    TodoDto findById(Long id);
+    void deleteById(Long id);
 }
